@@ -1,0 +1,12 @@
+<view class="container">
+ <view class="hero"><view class="hero-title">品质好物 · 一站购齐</view><view class="hero-subtitle">欢迎来到微信商城</view></view>
+ <view class="category-row"><view wx:for="{{categories}}" wx:key="*this" class="category">{{item}}</view></view>
+ <view class="section-title">精选商品</view>
+ <view wx:if="{{loading}}" class="empty">正在加载商品…</view>
+ <view wx:elif="{{error}}" class="empty">{{error}}</view>
+ <view wx:elif="{{products.length===0}}" class="empty">商品即将上架，敬请期待</view>
+ <view wx:else class="product-list"><view wx:for="{{products}}" wx:key="id" class="product card">
+  <image wx:if="{{item.coverUrl}}" class="cover" src="{{item.coverUrl}}" mode="aspectFill"/>
+  <view class="product-name">{{item.title}}</view><view class="price">¥{{item.price}}</view>
+ </view></view>
+</view>
