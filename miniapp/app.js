@@ -1,0 +1,1 @@
+App({globalData:{apiBaseUrl:'https://your-domain.example/api'},onLaunch(){wx.setStorageSync('mall_bootstrap_at',Date.now())}});
